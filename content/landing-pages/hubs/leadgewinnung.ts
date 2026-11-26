@@ -25,6 +25,53 @@ export const leadgewinnungHub: LandingPage = {
     subheadline:
       "Anfragen generieren statt auf Zufall hoffen: Google Ads, Meta Ads und conversion-starke Seiten für KMU.",
   },
+  conversion: {
+    heroLayout: "form",
+    openSections: true,
+    heroPoints: [
+      "Google Ads für Menschen, die aktiv suchen",
+      "Meta Ads für gezielte Ansprache in der Region",
+      "Wir messen Anfragen und optimieren laufend",
+    ],
+    ctaLabel: "Kostenloses Strategiegespräch",
+    formTitle: "Jetzt kostenloses Strategiegespräch sichern",
+    formTopicPlaceholder: "z. B. Ihre Branche oder Ihr Angebot",
+    offer: {
+      title: "Kostenloses Strategiegespräch: Das bekommen Sie",
+      intro:
+        "Wir klären, wie Sie mehr passende Anfragen bekommen – ehrlich und ohne Verkaufsdruck.",
+      items: [
+        "Einschätzung Ihrer Ausgangslage",
+        "Welche Kanäle für Ihr Angebot sinnvoll sind – und welche nicht",
+        "Die nächsten Schritte, konkret und umsetzbar",
+        "Ehrliche Budgetorientierung",
+      ],
+      closing: "Unverbindlich – danach entscheiden Sie in Ruhe, ob und wie es weitergeht.",
+    },
+    proof: {
+      title: "Echte Referenz, echte Stimmen",
+      referenceFacts: [
+        "Meta Ads und Google Ads für Kurse und Schnupperangebote",
+        "Anfragen zu Kursen und Firmenfeiern",
+        "Laufende Optimierung mit klaren Zielen",
+      ],
+      referenceQuote:
+        "Besonders beeindruckt hat uns die Kombination aus Meta Ads und Google Ads. Unsere Platzreife- und Schnuppergolf-Kurse waren innerhalb kurzer Zeit sehr gut gebucht und wir konnten viele neue Interessenten für den Golfsport gewinnen.",
+      reviewAuthors: ["Linda B"],
+    },
+    scope: {
+      title: "Das übernehmen wir für Sie",
+      items: [
+        "Angebot und Zielgruppe schärfen",
+        "Google Ads für aktive Suche",
+        "Meta Ads auf Instagram und Facebook",
+        "Landingpages mit kurzen Formularen",
+        "Tracking von Anrufen und Formularen",
+        "Follow-up, damit keine Anfrage liegen bleibt",
+      ],
+    },
+    showProblemsInline: true,
+  },
   intro: {
     title: "Was bedeutet Leadgewinnung?",
     paragraphs: [
