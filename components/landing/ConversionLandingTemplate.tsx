@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { LandingPage, LandingPageTextSection } from "@/content/types";
+import type { LandingPage, LandingPageProofReference, LandingPageTextSection } from "@/content/types";
 import { Accordion } from "@/components/ui/Accordion";
 import { BenefitIcon } from "@/components/ui/BenefitIcon";
 import { Button } from "@/components/ui/Button";
@@ -119,13 +119,30 @@ export function ConversionLandingTemplate({ page }: { page: LandingPage }) {
   const tel = siteConfig.phone.replace(/\s/g, "");
   const waHref = `https://wa.me/${siteConfig.whatsapp}`;
   const faqSchema = createFaqSchema(page.faq);
-  const siblingCities = getSiblingCityServiceLinks(page.category, page.slug);
+  const siblingCities = c.hideCityCluster ? [] : getSiblingCityServiceLinks(page.category, page.slug);
   const reviews = googleBusiness.reviewPreviews.filter((review) => c.proof.reviewAuthors.includes(review.author));
   const attribution = getTestimonialAttribution(raffelbergTestimonial);
   const attributionText = `${attribution.primary}${attribution.secondary ? `, ${attribution.secondary}` : ""}`;
+  // Proof-Referenz: pro Seite wählbar (proof.reference). Ohne Angabe bleibt – wie bisher –
+  // Golfclub Raffelberg mit referenceFacts/referenceQuote (bestehende Orts- und Hub-Seiten).
+  const reference: LandingPageProofReference | null =
+    c.proof.reference ??
+    (c.proof.referenceQuote
+      ? {
+          name: "Golfclub Raffelberg",
+          label: "Referenz",
+          logo: raffelbergLogo,
+          facts: c.proof.referenceFacts ?? [],
+          quote: c.proof.referenceQuote,
+          quoteAttribution: attributionText,
+          href: "/referenzen/golfclub-raffelberg",
+          hrefLabel: "Referenz Golfclub Raffelberg",
+        }
+      : null);
+  const extraSections = page.extraSections ?? [];
   const contentBlocks = (proofLayout
-    ? [page.intro, page.audience, page.serviceArea]
-    : [page.intro, page.audience, page.serviceArea, page.results]
+    ? [page.intro, page.audience, page.serviceArea, ...extraSections]
+    : [page.intro, page.audience, page.serviceArea, ...extraSections, page.results]
   ).filter((section): section is LandingPageTextSection => Boolean(section));
   const otherLinks = conversionLinks.filter((link) => link.href !== page.path);
   const linkClass = "font-semibold text-white underline underline-offset-2";
@@ -191,14 +208,18 @@ export function ConversionLandingTemplate({ page }: { page: LandingPage }) {
                     <p className="text-sm text-gray-600">Gründer, Kestler Connect – Ihr fester Ansprechpartner</p>
                   </div>
                 </div>
-                <figure className="mt-4 border-t border-gray-100 pt-4">
-                  <blockquote className="text-sm leading-relaxed text-gray-800 sm:text-base">
-                    „{c.proof.referenceQuote}“
-                  </blockquote>
-                  <figcaption className="mt-2 text-xs text-gray-600">
-                    Auszug aus der Kundenstimme – {attributionText}
-                  </figcaption>
-                </figure>
+                {reference?.quote && (
+                  <figure className="mt-4 border-t border-gray-100 pt-4">
+                    <blockquote className="text-sm leading-relaxed text-gray-800 sm:text-base">
+                      „{reference.quote}“
+                    </blockquote>
+                    {reference.quoteAttribution && (
+                      <figcaption className="mt-2 text-xs text-gray-600">
+                        Auszug aus der Kundenstimme – {reference.quoteAttribution}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
               </div>
             ) : (
               <div id="anfrage" className="scroll-mt-24 rounded-2xl bg-white p-5 shadow-xl sm:p-6">
@@ -362,6 +383,19 @@ export function ConversionLandingTemplate({ page }: { page: LandingPage }) {
                   ))}
                 </div>
               )}
+              {extraSections.map((section) => (
+                <div key={section.title} className="mt-10">
+                  <h2 className="text-2xl font-bold text-anthracite lg:text-3xl">{section.title}</h2>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 48)} className="mt-4 text-lg leading-relaxed text-gray-700">
+                      {renderInline(paragraph)}
+                    </p>
+                  ))}
+                  {section.points && section.points.length > 0 && (
+                    <CheckList items={section.points} className="mt-4 grid gap-2 text-gray-800 sm:grid-cols-2" />
+                  )}
+                </div>
+              ))}
             </ScrollReveal>
           </div>
         </section>
@@ -389,40 +423,52 @@ export function ConversionLandingTemplate({ page }: { page: LandingPage }) {
             </div>
           </section>
 
-          {/* 3. Proof: nur Raffelberg, echte Google-Bewertungen, Jascha-Foto */}
+          {/* 3. Proof: echte Referenz (pro Seite wählbar), echte Google-Bewertungen, Jascha-Foto */}
           <section className={`section-padding ${openSections ? "" : "bg-gray-50"}`}>
             <div className="container-custom">
               <ScrollReveal>
                 <h2 className="text-center text-2xl font-bold text-anthracite lg:text-4xl">{c.proof.title}</h2>
               </ScrollReveal>
-              <div className="mt-10 grid gap-6 lg:grid-cols-3">
-                <Card hover={false} className="lg:col-span-2">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-1">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={raffelbergLogo.src}
-                        alt={raffelbergLogo.alt}
-                        width={56}
-                        height={56}
-                        className="max-h-full w-auto max-w-full object-contain"
-                      />
+              <div className={`mt-10 grid gap-6 ${reference ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
+                {reference && (
+                  <Card hover={false} className="lg:col-span-2">
+                    <div className="flex items-center gap-4">
+                      {reference.logo && (
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-1">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={reference.logo.src}
+                            alt={reference.logo.alt}
+                            width={56}
+                            height={56}
+                            className="max-h-full w-auto max-w-full object-contain"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent-dark">
+                          {reference.label ?? "Referenz"}
+                        </p>
+                        <h3 className="text-xl font-bold text-anthracite">{reference.name}</h3>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent-dark">Referenz</p>
-                      <h3 className="text-xl font-bold text-anthracite">Golfclub Raffelberg</h3>
-                    </div>
-                  </div>
-                  <CheckList items={c.proof.referenceFacts} className="mt-5 space-y-2 text-gray-700" />
-                  <figure className="mt-6 rounded-xl bg-gray-50 p-5">
-                    <blockquote className="leading-relaxed text-gray-800">„{c.proof.referenceQuote}“</blockquote>
-                    <figcaption className="mt-3 text-sm text-gray-600">
-                      Auszug aus der Kundenstimme – {attributionText}
-                    </figcaption>
-                  </figure>
-                </Card>
+                    {reference.facts.length > 0 && (
+                      <CheckList items={reference.facts} className="mt-5 space-y-2 text-gray-700" />
+                    )}
+                    {reference.quote && (
+                      <figure className="mt-6 rounded-xl bg-gray-50 p-5">
+                        <blockquote className="leading-relaxed text-gray-800">„{reference.quote}“</blockquote>
+                        {reference.quoteAttribution && (
+                          <figcaption className="mt-3 text-sm text-gray-600">
+                            Auszug aus der Kundenstimme – {reference.quoteAttribution}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
+                  </Card>
+                )}
 
-                <div className="space-y-6">
+                <div className={reference ? "space-y-6" : "contents"}>
                   <Card hover={false}>
                     <div className="flex items-center gap-4">
                       <FounderPhoto variant="circle" />
@@ -567,14 +613,16 @@ export function ConversionLandingTemplate({ page }: { page: LandingPage }) {
         <div className="container-custom max-w-4xl">
           <h2 className="text-xl font-bold text-anthracite sm:text-2xl">Weiterführende Informationen</h2>
           <ul className="mt-6 flex flex-wrap gap-3">
-            <li>
-              <Link
-                href="/referenzen/golfclub-raffelberg"
-                className="inline-flex rounded-full border border-accent/30 bg-accent-light/40 px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-accent"
-              >
-                Referenz Golfclub Raffelberg
-              </Link>
-            </li>
+            {reference?.href && (
+              <li>
+                <Link
+                  href={reference.href}
+                  className="inline-flex rounded-full border border-accent/30 bg-accent-light/40 px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-accent"
+                >
+                  {reference.hrefLabel ?? `Referenz ${reference.name}`}
+                </Link>
+              </li>
+            )}
             {otherLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -631,6 +679,23 @@ export function ConversionLandingTemplate({ page }: { page: LandingPage }) {
                     className="font-semibold text-accent-dark underline-offset-2 hover:underline"
                   >
                     {city.name}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
+          {c.clusterLinks && c.clusterLinks.links.length > 0 && (
+            <p className="mt-4 text-sm leading-relaxed text-gray-700">
+              {c.clusterLinks.label}{" "}
+              {c.clusterLinks.links.map((link, index) => (
+                <span key={link.href}>
+                  {index > 0 && ", "}
+                  <Link
+                    href={link.href}
+                    className="font-semibold text-accent-dark underline-offset-2 hover:underline"
+                  >
+                    {link.name}
                   </Link>
                 </span>
               ))}

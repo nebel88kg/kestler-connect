@@ -72,6 +72,27 @@ export interface LandingPageRelatedHub {
 }
 
 /**
+ * Echte Referenz für den Proof-Block der Conversion-Landingpage.
+ * Nur belegte Fakten, Zitate nur wörtlich und freigegeben.
+ */
+export interface LandingPageProofReference {
+  /** Firmenname, z. B. "WES-CON GmbH" */
+  name: string;
+  /** Kleine Zeile über dem Namen, z. B. "Referenz · IT-Systemhaus aus Duisburg" */
+  label?: string;
+  logo?: { src: string; alt: string };
+  /** Kurze, sachliche Fakten zur Zusammenarbeit */
+  facts: string[];
+  /** Wörtliches, freigegebenes Zitat (optional) */
+  quote?: string;
+  /** Angabe unter dem Zitat, z. B. "Max, Golfmanager, Golfclub Raffelberg" */
+  quoteAttribution?: string;
+  /** Link auf die Referenzseite (optional) */
+  href?: string;
+  hrefLabel?: string;
+}
+
+/**
  * Konfiguration der schlanken Conversion-Landingpage (Google-Ads-Traffic).
  * Ist `conversion` gesetzt, rendert `ConversionLandingTemplate` statt des Standard-Templates.
  */
@@ -104,13 +125,23 @@ export interface LandingPageConversion {
   };
   proof: {
     title: string;
+    /**
+     * Frei wählbare, echte Referenz (z. B. aus content/client-references.ts).
+     * Ohne `reference` zeigt das Template – wie bisher – Golfclub Raffelberg mit
+     * `referenceFacts` und `referenceQuote`. Ohne beides entfällt die Referenzkarte.
+     */
+    reference?: LandingPageProofReference;
     /** Fakten aus content/referenzen (Golfclub Raffelberg) – nur belegte Inhalte */
-    referenceFacts: string[];
+    referenceFacts?: string[];
     /** Wörtlicher Auszug aus der freigegebenen Raffelberg-Kundenstimme (content/testimonials.ts) */
-    referenceQuote: string;
+    referenceQuote?: string;
     /** Autoren aus lib/googleBusiness.ts (reviewPreviews), die angezeigt werden dürfen */
     reviewAuthors: string[];
   };
+  /** true: keine Zeile „… Agentur auch in: <Orte>“ (z. B. auf Branchenseiten) */
+  hideCityCluster?: boolean;
+  /** Optionale Querverweis-Zeile, z. B. „Mitarbeitergewinnung auch für: Pflege, Arztpraxen“ */
+  clusterLinks?: { label: string; links: { name: string; href: string }[] };
   /** Optionaler, sichtbarer Leistungsumfang */
   scope?: { title: string; intro?: string; items: string[] };
   /** Typische Probleme sichtbar statt im Aufklapper */
@@ -137,6 +168,8 @@ export interface LandingPage {
   showWebsitePricing?: boolean;
   /** Compact Einzugsgebiet / Vor Ort & digital block */
   serviceArea?: LandingPageTextSection;
+  /** Zusätzliche offene Textabschnitte (z. B. Formate, Rechtliches) – sichtbar, kein Aufklapper */
+  extraSections?: LandingPageTextSection[];
   /** Sibling hub links with descriptive anchors */
   relatedHubs?: LandingPageRelatedHub[];
   /** Schlanke Conversion-Variante (Mini-Formular im Hero, Angebot, Proof) */
