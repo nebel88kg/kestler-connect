@@ -204,7 +204,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/mitarbeitergewinnung-im-handwerk",
-        destination: "/leistungen/mitarbeitergewinnung",
+        destination: "/leistungen/mitarbeitergewinnung/handwerk",
         permanent: true,
       },
       {

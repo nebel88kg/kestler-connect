@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { consentInitScript } from "@/lib/consentScript";
 import { createMetadata } from "@/lib/seo";
@@ -7,6 +7,12 @@ import { createMetadata } from "@/lib/seo";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-tight",
   display: "swap",
 });
 
@@ -35,7 +41,7 @@ export default function RootLayout({
         {/* Consent Mode v2: Default "denied" synchron im <head>, garantiert VOR dem GTM-Loader. */}
         <script dangerouslySetInnerHTML={{ __html: consentInitScript }} />
       </head>
-      <body className={`${inter.variable} font-sans`}>{children}</body>
+      <body className={`${inter.variable} ${interTight.variable} font-sans`}>{children}</body>
     </html>
   );
 }

@@ -1,4 +1,5 @@
 import type { LandingPage } from "@/content/types";
+import { wesConReference } from "@/content/client-references";
 
 export const mitarbeitergewinnungHub: LandingPage = {
   slug: "mitarbeitergewinnung",
@@ -25,6 +26,55 @@ export const mitarbeitergewinnungHub: LandingPage = {
     subheadline:
       "Social Recruiting und Recruiting Ads für KMU – sichtbar als Arbeitgeber, gezielt über Instagram, TikTok und Google.",
   },
+  conversion: {
+    heroLayout: "form",
+    openSections: true,
+    heroPoints: [
+      "Recruiting Ads auf Instagram, Facebook und TikTok",
+      "Klare Arbeitgeber-Botschaft statt Floskeln",
+      "Einfacher Bewerbungsweg, auch per WhatsApp",
+    ],
+    ctaLabel: "Kostenloses Strategiegespräch",
+    formTitle: "Jetzt kostenloses Strategiegespräch sichern",
+    formTopicPlaceholder: "z. B. offene Stelle oder Branche",
+    offer: {
+      title: "Kostenloses Strategiegespräch: Das bekommen Sie",
+      intro:
+        "Wir schauen uns Ihre offenen Stellen, Ihren Auftritt als Arbeitgeber und Ihren Bewerbungsweg an – ehrlich und ohne Verkaufsdruck.",
+      items: [
+        "Einschätzung Ihrer Ausgangslage als Arbeitgeber",
+        "Welche Kanäle für Ihre Stellen sinnvoll sind – und welche nicht",
+        "Die nächsten Schritte, konkret und umsetzbar",
+        "Ehrliche Budgetorientierung",
+      ],
+      closing: "Unverbindlich – danach entscheiden Sie in Ruhe, ob und wie es weitergeht.",
+    },
+    proof: {
+      title: "Echte Referenz, echte Stimmen",
+      reference: wesConReference,
+      reviewAuthors: ["Niklas Pribil", "K.M.P."],
+    },
+    scope: {
+      title: "Das übernehmen wir für Sie",
+      items: [
+        "Arbeitgeber-Botschaft: Warum bei Ihnen arbeiten?",
+        "Recruiting Ads auf Instagram und Facebook",
+        "Kurze Video-Formate für Instagram und TikTok",
+        "Stellen-Landingpage mit einfachem Bewerbungsweg",
+        "Stellenanzeigen verständlich formulieren",
+        "Auswertung von Bewerbungen und Kosten",
+      ],
+    },
+    showProblemsInline: true,
+    clusterLinks: {
+      label: "Mitarbeitergewinnung nach Branche:",
+      links: [
+        { name: "Handwerk", href: "/leistungen/mitarbeitergewinnung/handwerk" },
+        { name: "Pflege", href: "/leistungen/mitarbeitergewinnung/pflege" },
+        { name: "Arztpraxen", href: "/leistungen/mitarbeitergewinnung/arztpraxen" },
+      ],
+    },
+  },
   intro: {
     title: "Mitarbeiter gewinnen über Instagram, TikTok und Ads",
     paragraphs: [
@@ -45,6 +95,17 @@ export const mitarbeitergewinnungHub: LandingPage = {
       "Teams ohne große HR-Marketing-Kapazität",
     ],
   },
+  extraSections: [
+    {
+      title: "Mitarbeitergewinnung nach Branche",
+      paragraphs: [
+        "Jede Branche hat eigene Zielgruppen, Formate und Regeln. Für diese Branchen haben wir die Besonderheiten auf eigenen Seiten zusammengefasst:",
+        "[Mitarbeitergewinnung im Handwerk](/leistungen/mitarbeitergewinnung/handwerk) – Azubis, Gesellen und Meister erreichen.",
+        "[Pflegekräfte gewinnen](/leistungen/mitarbeitergewinnung/pflege) – Recruiting für Pflegedienste und Einrichtungen.",
+        "[MFA und Ärzte finden](/leistungen/mitarbeitergewinnung/arztpraxen) – Recruiting für Arztpraxen.",
+      ],
+    },
+  ],
   serviceArea: {
     title: "Einzugsgebiet – vor Ort & digital",
     paragraphs: [
@@ -129,6 +190,21 @@ export const mitarbeitergewinnungHub: LandingPage = {
   ],
   relatedHubs: [
     {
+      title: "Mitarbeitergewinnung im Handwerk",
+      href: "/leistungen/mitarbeitergewinnung/handwerk",
+      description: "Azubis, Gesellen und Meister für Handwerksbetriebe.",
+    },
+    {
+      title: "Pflegekräfte gewinnen",
+      href: "/leistungen/mitarbeitergewinnung/pflege",
+      description: "Recruiting für Pflegedienste und Einrichtungen.",
+    },
+    {
+      title: "MFA und Ärzte finden",
+      href: "/leistungen/mitarbeitergewinnung/arztpraxen",
+      description: "Recruiting für Arztpraxen.",
+    },
+    {
       title: "Social Media Agentur Duisburg",
       href: "/leistungen/social-media",
       description: "Instagram und TikTok – glaubwürdiges Arbeitgeber-Profil.",
@@ -200,7 +276,7 @@ export const mitarbeitergewinnungHub: LandingPage = {
     {
       question: "Für welche Branchen?",
       answer:
-        "Für kleine und mittlere Unternehmen mit Fachkräftebedarf – Dienstleistung, Handel, Produktion und verwandte Branchen; branchenübergreifend anpassbar.",
+        "Für kleine und mittlere Unternehmen mit Fachkräftebedarf, branchenübergreifend. Eigene Seiten mit den Besonderheiten gibt es für [Handwerk](/leistungen/mitarbeitergewinnung/handwerk), [Pflege](/leistungen/mitarbeitergewinnung/pflege) und [Arztpraxen](/leistungen/mitarbeitergewinnung/arztpraxen).",
     },
     {
       question: "Könnt ihr Stellenanzeigen formulieren?",

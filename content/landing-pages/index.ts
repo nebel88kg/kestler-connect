@@ -26,6 +26,9 @@ import { metaAdsDuesseldorf } from "./cities/meta-ads-duesseldorf";
 import { socialMediaDuisburg } from "./cities/social-media-duisburg";
 import { googleAdsDuisburg } from "./cities/google-ads-duisburg";
 import { metaAdsDuisburg } from "./cities/meta-ads-duisburg";
+import { mitarbeitergewinnungHandwerk } from "./branchen/mitarbeitergewinnung-handwerk";
+import { mitarbeitergewinnungPflege } from "./branchen/mitarbeitergewinnung-pflege";
+import { mitarbeitergewinnungArztpraxen } from "./branchen/mitarbeitergewinnung-arztpraxen";
 
 export { leadgewinnungHub as leadgewinnung } from "./hubs";
 export { mitarbeitergewinnungHub as mitarbeitergewinnung } from "./hubs";
@@ -68,4 +71,8 @@ export const fullLandingPages: LandingPage[] = [
   socialMediaDuisburg,
   googleAdsDuisburg,
   metaAdsDuisburg,
+  // Branchenseiten unter /leistungen/{kanal}/{branche}
+  mitarbeitergewinnungHandwerk,
+  mitarbeitergewinnungPflege,
+  mitarbeitergewinnungArztpraxen,
 ];
