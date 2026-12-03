@@ -22,10 +22,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: "/portal",
       },
       {
         userAgent: aiAndSearchCrawlers,
         allow: "/",
+        disallow: "/portal",
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
