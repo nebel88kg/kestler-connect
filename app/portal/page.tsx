@@ -63,6 +63,9 @@ export default async function PortalPage({
     list.push(post);
     byDay.set(day, list);
   }
+  const monthPosts = posts
+    .filter((post) => postDay(post.deadline).startsWith(currentKey))
+    .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.title.localeCompare(b.title, "de"));
   const selected = posts.find((post) => post.id === params.post) ?? null;
   const comments = selected ? await loadComments(selected.id) : [];
 
@@ -108,38 +111,80 @@ export default async function PortalPage({
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid w-full grid-cols-7 gap-1">
           {monthCells(year, month).map((day, index) => {
-            if (!day) return <div key={`empty-${index}`} className="min-h-24" />;
+            if (!day) return <div key={`empty-${index}`} className="min-h-12 md:min-h-24" />;
             const iso = `${currentKey}-${String(day).padStart(2, "0")}`;
             const dayPosts = byDay.get(iso) ?? [];
+            const daySelected = dayPosts.some((post) => post.id === selected?.id);
+            const first = dayPosts[0];
             return (
               <div
                 key={iso}
-                className="min-h-24 rounded-xl bg-gray-50 p-1.5 sm:p-2"
+                className={cn(
+                  "min-h-12 min-w-0 rounded-xl bg-gray-50 md:min-h-24 md:p-2",
+                  daySelected && "ring-2 ring-accent"
+                )}
               >
-                <p className="text-xs font-semibold text-gray-500">{day}</p>
-                <div className="mt-1 grid gap-1">
-                  {dayPosts.map((post) => (
-                    <Link
-                      key={post.id}
-                      href={`/portal?month=${currentKey}&post=${post.id}`}
-                      className={cn(
-                        "rounded-lg bg-white px-1.5 py-1 text-left text-[11px] leading-snug ring-1 ring-gray-200 hover:ring-accent",
-                        selected?.id === post.id && "ring-accent"
-                      )}
-                    >
-                      <span className="line-clamp-2 font-medium">{post.title}</span>
-                    </Link>
-                  ))}
+                {first ? (
+                  <Link
+                    href={postHref(currentKey, first.id)}
+                    className="flex min-h-12 flex-col items-center justify-center rounded-xl md:hidden"
+                  >
+                    <span className="text-xs font-semibold text-navy">{day}</span>
+                    <span className="mt-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-navy">
+                      {dayPosts.length}
+                    </span>
+                  </Link>
+                ) : (
+                  <p className="flex min-h-12 items-center justify-center text-xs font-semibold text-gray-400 md:hidden">
+                    {day}
+                  </p>
+                )}
+                <div className="hidden md:block">
+                  <p className="text-xs font-semibold text-gray-500">{day}</p>
+                  <div className="mt-1 grid gap-1">
+                    {dayPosts.map((post) => (
+                      <Link
+                        key={post.id}
+                        href={postHref(currentKey, post.id)}
+                        className={cn(
+                          "block overflow-hidden rounded-lg bg-white px-1.5 py-1 text-left text-[11px] leading-snug ring-1 ring-gray-200 hover:ring-accent",
+                          selected?.id === post.id && "ring-accent"
+                        )}
+                      >
+                        <span className="line-clamp-2 font-medium">{post.title}</span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             );
           })}
         </div>
-        {posts.filter((post) => postDay(post.deadline).startsWith(currentKey)).length === 0 ? (
+        {monthPosts.length === 0 ? (
           <p className="mt-4 text-sm text-gray-600">Für diesen Monat ist noch nichts geplant.</p>
-        ) : null}
+        ) : (
+          <ul className="mt-4 space-y-2 md:hidden">
+            {monthPosts.map((post) => (
+              <li key={post.id}>
+                <Link
+                  href={postHref(currentKey, post.id)}
+                  className={cn(
+                    "block rounded-xl bg-gray-50 px-3 py-3 ring-1 ring-gray-200",
+                    selected?.id === post.id && "bg-white ring-2 ring-accent"
+                  )}
+                >
+                  <p className="text-xs font-semibold text-gray-500">{dayLabel(postDay(post.deadline))}</p>
+                  <p className="mt-0.5 font-semibold text-navy">{post.title}</p>
+                  <p className="mt-0.5 text-sm text-gray-600">
+                    {post.format} · {approvalLabel(post.approval_status)}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {selected ? (
@@ -169,7 +214,7 @@ function PostDetail({
   const day = postDay(post.deadline);
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-6">
+    <section id="beitrag" className="scroll-mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-6">
       <p className="text-sm text-gray-500">{dayLabel(day)}</p>
       <h2 className="mt-1 text-2xl">{post.title}</h2>
       <p className="mt-2 text-sm text-gray-600">
@@ -230,6 +275,10 @@ function PostDetail({
       </div>
     </section>
   );
+}
+
+function postHref(month: string, postId: string) {
+  return `/portal?month=${month}&post=${postId}#beitrag`;
 }
 
 function safeUrl(url: string | null) {
